@@ -2,6 +2,9 @@
 name: Extract Android Project
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -17,8 +20,16 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract ZIP
+      - name: Check ZIP file
         run: |
+          if [ ! -f AyaLawScreen-GitHub-Project.zip ]; then
+            echo "ZIP file not found"
+            exit 1
+          fi
+
+      - name: Extract project
+        run: |
+          mkdir -p extracted
           unzip -o AyaLawScreen-GitHub-Project.zip -d extracted
           cp -a extracted/. .
           rm -rf extracted
@@ -29,6 +40,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Extract Android project" || exit 0
+          git commit -m "Extract Android project"
           git push
           
