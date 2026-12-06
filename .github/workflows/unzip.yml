@@ -15,27 +15,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Check ZIP file
-        run: |
-          if [ ! -f AyaLawScreen-GitHub-Project.zip ]; then
-            echo "ZIP file not found"
-            exit 1
-          fi
-
-      - name: Extract project
+      - name: Extract ZIP
         run: |
           mkdir -p extracted
           unzip -o AyaLawScreen-GitHub-Project.zip -d extracted
+
+          rm -f extracted/.github/workflows/build-apk.yml
+
           cp -a extracted/. .
           rm -rf extracted
           rm -f AyaLawScreen-GitHub-Project.zip
 
-      - name: Save extracted files
+      - name: Save files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
